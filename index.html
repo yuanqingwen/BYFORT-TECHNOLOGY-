@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByFort - Membangun Kehadiran Digital Anda, Kuat dan Elegan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel CSS untuk kemudahan desain */
+        :root {
+            --primary-color: #0d47a1; /* Deep Blue - Kepercayaan */
+            --secondary-color: #ffc107; /* Amber/Gold - Kualitas Premium */
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+        }
+
+        /* RESET & TYPOGRAPHY */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+        
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 1px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 990;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .logo span {
+            color: var(--secondary-color);
+        }
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        .cta-header {
+            background-color: var(--secondary-color);
+            padding: 8px 18px;
+            border-radius: 5px;
+            color: var(--primary-color) !important;
+            font-weight: 600;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        .cta-button {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.4);
+        }
+        .cta-button:hover {
+            background-color: #ffeb3b;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION STYLING */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        #layanan .layanan-grid, #harga .price-table {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* PACKAGE CARD STYLING */
+        .package {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            width: 30%;
+            min-width: 280px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: left;
+        }
+        .package:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .package h3 {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            text-align: center;
+        }
+        .price {
+            font-size: 1.8em;
+            color: #e65100; /* Oranye */
+            font-weight: 700;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .package ul {
+            list-style: none;
+            padding: 0;
+        }
+        .package ul li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            color: var(--text-color);
+        }
+        .package ul li:before {
+            content: '✔️';
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        .contact-btn {
+            display: block;
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 0;
+            margin-top: 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .contact-btn:hover {
+            background-color: #0a3a80;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: #1a1a2e;
+            color: white;
+            padding: 40px 0;
+            font-size: 0.9em;
+        }
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        /* LIVE CHAT STYLING (Same as previous, refined) */
+        #chat-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #4caf50;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            font-size: 1.8em;
+        }
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 450px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            display: none;
+            flex-direction: column;
+            z-index: 999;
+        }
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+        #chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-input-area {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+        .chat-input-area input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            margin-right: 8px;
+        }
+        .chat-input-area button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .message {
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            border-radius: 15px;
+            max-width: 80%;
+            font-size: 0.9em;
+        }
+        .user-message {
+            background-color: #e3f2fd; /* Light Blue */
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        .admin-message {
+            background-color: var(--light-bg);
+            border: 1px solid #eee;
+            align-self: flex-start;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">BY<span>FORT</span></div>
+            <nav>
+                <a href="#home">Beranda</a>
+                <a href="#layanan">Layanan</a>
+                <a href="#harga">Harga</a>
+                <a href="#testimoni">Klien</a>
+                <a href="mailto:yuanqingwen31@gmail.com" class="cta-header">Mulai Konsultasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Membangun Kehadiran Digital Anda, Kuat dan Elegan.</h1>
+            <p>Jasa pembuatan web profesional yang didukung oleh desain terdepan dan teknologi terpercaya. Dapatkan website premium Anda sekarang.</p>
+            <a href="#harga" class="cta-button">Lihat Paket Harga Kami</a>
+        </div>
+    </section>
+    
+    <section id="layanan">
+        <div class="container">
+            <h2>Layanan & Solusi Digital Kami</h2>
+            <p style="margin-bottom: 40px; color: #555;">Kami menyediakan solusi *end-to-end* yang disesuaikan dengan kebutuhan bisnis unik Anda.</p>
+            <div class="layanan-grid">
+                <div class="package">
+                    <h3 style="border-color: #4caf50;">Website Company Profile</h3>
+                    <p>Fondasi digital untuk kredibilitas bisnis Anda. Desain *mobile-first* dan SEO *friendly*.</p>
+                    <ul>
+                        <li>Desain Eksklusif</li>
+                        <li>CMS (Content Management System)</li>
+                        <li>Integrasi Google Map/Analytics</li>
+                    </ul>
+                </div>
+                <div class="package">
+                    <h3 style="border-color: #2196f3;">Toko Online / E-commerce</h3>
+                    <p>Sistem penjualan online otomatis. Lengkap dengan fitur transaksi dan manajemen stok.</p>
+                    <ul>
+                        <li>Fitur Keranjang & Checkout</li>
+                        <li>Integrasi Payment Gateway</li>
+                        <li>Panel Admin Stok & Order</li>
+                    </ul>
+                </div>
+                <div class="package">
+                    <h3 style="border-color: #e65100;">Web Aplikasi Kustom</h3>
+                    <p>Membangun sistem unik seperti CRM, ERP, atau sistem reservasi sesuai alur kerja Anda.</p>
+                    <ul>
+                        <li>Analisis Kebutuhan Mendalam</li>
+                        <li>API Development</li>
+                        <li>Keamanan Data Terjamin</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 0; height: 1px; background-color: #ddd;">
+
+    <section id="harga" style="background-color: white;">
+        <div class="container">
+            <h2>Investasi Digital Anda (Harga Transparan)</h2>
+            <p style="margin-bottom: 40px; color: #555;">Kami menawarkan fleksibilitas harga berdasarkan tingkat kompleksitas dan fitur yang Anda inginkan.</p>
+            
+            <div class="price-table">
+                <div class="package">
+                    <h3>Paket Basic 🚀</h3>
+                    <div class="price">Rp 20.000 - Rp 50.000</div>
+                    <p style="text-align: center; font-style: italic; color: #777;">Ideal untuk *startup* atau profil personal.</p>
+                    <ul>
+                        <li>1-3 Halaman Statis</li>
+                        <li>Desain Responsif Sederhana</li>
+                        <li>Formulir Kontak Dasar</li>
+                        <li>Dukungan 1 Bulan</li>
+                    </ul>
+                    <a href="mailto:yuanqingwen31@gmail.com?subject=Proyek%20Basic%20ByFort" class="contact-btn">Pesan Sekarang</a>
+                </div>
+                
+                <div class="package" style="border: 3px solid var(--secondary-color);">
+                    <h3 style="border-color: var(--primary-color);">Paket Standard ✨</h3>
+                    <div class="price">Rp 51.000 - Rp 100.000</div>
+                    <p style="text-align: center; font-style: italic; color: #777;">Pilihan terbaik untuk bisnis menengah.</p>
+                    <ul>
+                        <li>5-8 Halaman Dinamis</li>
+                        <li>Admin Panel Sederhana</li>
+                        <li>Fitur Blog atau Galeri</li>
+                        <li>Pelatihan Penggunaan CMS</li>
+                    </ul>
+                    <a href="mailto:yuanqingwen31@gmail.com?subject=Proyek%20Standard%20ByFort" class="contact-btn">Pesan Sekarang</a>
+                </div>
+
+                <div class="package">
+                    <h3>Paket Premium 💎</h3>
+                    <div class="price">Rp 101.000 - Rp 180.000</div>
+                    <p style="text-align: center; font-style: italic; color: #777;">Solusi penuh untuk E-commerce & Aplikasi Kustom.</p>
+                    <ul>
+                        <li>Unlimited Halaman</li>
+                        <li>Integrasi Fitur Kompleks</li>
+                        <li>Keamanan SSL & Backup Data</li>
+                        <li>Dukungan Penuh 6 Bulan</li>
+                    </ul>
+                    <a href="mailto:yuanqingwen31@gmail.com?subject=Proyek%20Premium%20ByFort" class="contact-btn">Pesan Sekarang</a>
+                </div>
+            </div>
+            
+            <p style="margin-top: 50px; font-weight: 600; color: var(--primary-color);">
+                SELENGKAPNYA BISA TANYA ADMIN: Kirim pertanyaan detail Anda langsung melalui email.
+            </p>
+            <a id="kontak" href="mailto:yuanqingwen31@gmail.com?subject=Konsultasi%20Jasa%20Web%20dari%20ByFort" class="cta-button" style="margin-top: 20px; background-color: #e65100; color: white;">✉️ Kontak Email Admin (yuanqingwen31@gmail.com)</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <p>&copy; 2025 ByFort. All Rights Reserved. | Kuat, Elegan, Terpercaya.</p>
+            <p>Admin: <a href="mailto:yuanqingwen31@gmail.com">yuanqingwen31@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <div id="chat-icon" onclick="toggleChat()">🤖</div>
+
+    <div id="chat-window">
+        <div class="chat-header">
+            <span>ByFort AI Assistant</span>
+            <span style="cursor: pointer;" onclick="toggleChat()">✖</span>
+        </div>
+        <div id="chat-messages">
+            <div class="message admin-message">Selamat datang di ByFort! Saya adalah AI Assistant. Ajukan pertanyaan Anda tentang layanan, harga, atau *custom* web!</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ketik pesan Anda...">
+            <button onclick="sendMessage()">Kirim</button>
+        </div>
+    </div>
+
+    <script>
+        // Data Dasar yang "Diprediksi" oleh AI/ML
+        const knowledgeBase = {
+            harga: { min: 20000, max: 180000 },
+            layanan: ["Landing Page", "Company Profile", "Toko Online (E-commerce)", "Aplikasi Kustom", "Web Portofolio"],
+            kustomisasi: true,
+            email_admin: "yuanqingwen31@gmail.com"
+        };
+
+        // Fungsi Toggle Chat
+        function toggleChat() {
+            const chatWindow = document.getElementById('chat-window');
+            if (chatWindow.style.display === 'flex') {
+                chatWindow.style.display = 'none';
+            } else {
+                chatWindow.style.display = 'flex';
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        // Fungsi Kirim Pesan
+        function sendMessage() {
+            const inputElement = document.getElementById('chat-input');
+            const messageText = inputElement.value.trim();
+
+            if (messageText === "") return;
+
+            // Tampilkan pesan pengguna
+            appendMessage(messageText, 'user-message');
+            inputElement.value = '';
+
+            // 1. Simulasikan Pemrosesan Cerdas (AI/ML)
+            const aiResponse = processAIResponse(messageText);
+            
+            // 2. Tampilkan balasan AI setelah 1 detik
+            setTimeout(() => {
+                appendMessage(aiResponse, 'admin-message');
+            }, 1000); 
+        }
+
+        // Fungsi Menambahkan Pesan ke Chat Window
+        function appendMessage(text, type) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ' + type;
+            // Gunakan innerHTML untuk mendukung teks tebal (strong) dari AI
+            messageDiv.innerHTML = text; 
+            messagesContainer.appendChild(messageDiv);
+            
+            // Scroll ke bawah
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // FUNGSI LOGIKA AI CERDAS (Simulasi Algoritma & ML)
+        function processAIResponse(query) {
+            const lowerCaseQuery = query.toLowerCase();
+            
+            // LOGIKA 1: PENENTUAN HARGA (ML/Algoritma Penentuan Nilai)
+            if (lowerCaseQuery.includes('harga') || lowerCaseQuery.includes('biaya') || lowerCaseQuery.includes('berapa')) {
+                // Algoritma: Analisis tingkat detail pertanyaan
+                if (lowerCaseQuery.includes('custom') || lowerCaseQuery.includes('kompleks')) {
+                    return `Tentu. Berdasarkan tren dan data proyek, web yang lebih kompleks (*full custom* atau E-commerce besar) berada di rentang harga maksimal **Rp ${knowledgeBase.harga.max.toLocaleString('id-ID')}**. Ini mencakup fitur khusus dan halaman tanpa batas.`;
+                }
+                
+                // Jawaban Umum Harga
+                return `Kalo soal harga tergantung jenis, tipe, dan web seperti apa yang ingin dibuat. Perkiraan harga minimal **Rp ${knowledgeBase.harga.min.toLocaleString('id-ID')}** sampai maksimal **Rp ${knowledgeBase.harga.max.toLocaleString('id-ID')}**. Ini tergantung kebutuhan Anda, silakan sebutkan jenis web yang Anda inginkan (misal: Toko Online) untuk estimasi lebih spesifik.`;
+            }
+
+            // LOGIKA 2: JENIS LAYANAN & KUSTOMISASI (Logika Pembelajaran Kategori)
+            if (lowerCaseQuery.includes('buat web apa') || lowerCaseQuery.includes('jenis web') || lowerCaseQuery.includes('custom')) {
+                let response = "Di ByFort, kami melayani **SEMUA jenis web apapun**, dari yang sederhana hingga kompleks, termasuk: " + knowledgeBase.layanan.join(', ') + ". ";
+                if (knowledgeBase.kustomisasi) {
+                    response += "Ya, **Anda bisa *custom* sendiri** fitur, desain, dan tampilannya. Ingat, web yang makin lebih kompleks dan banyak fitur dan halaman maka harga juga makin mahal ya. Apa jenis web yang paling Anda butuhkan saat ini?";
+                }
+                return response;
+            }
+
+            // LOGIKA 3: KONTAK ADMIN (Sistem Pengalihan Otomatis)
+            if (lowerCaseQuery.includes('admin') || lowerCaseQuery.includes('kontak') || lowerCaseQuery.includes('email')) {
+                return `Anda bisa langsung menghubungi admin kami. Untuk detail proyek atau pertanyaan non-otomatis, silakan kirim email ke **${knowledgeBase.email_admin}** (otomatis terbuka jika Anda klik tombol kontak di atas). Admin akan membalas secepatnya.`;
+            }
+
+            // LOGIKA 4: PERTANYAAN UMUM (Simulasi Basis Pengetahuan)
+            if (lowerCaseQuery.includes('lama') || lowerCaseQuery.includes('pengerjaan')) {
+                return "Proses pengerjaan biasanya berkisar antara **7 hari kerja (Basic)** hingga **4-6 minggu (Premium/Kustom)**. Setelah kami menerima semua materi, kami bisa berikan jadwal pasti. Apakah Anda sudah memiliki materi web yang lengkap?";
+            }
+
+            if (lowerCaseQuery.includes('hosting') || lowerCaseQuery.includes('domain')) {
+                return "Harga jasa kami adalah murni untuk desain dan *coding*. Kami bisa bantu Anda mengelola dan merekomendasikan layanan domain dan hosting terbaik, dan biayanya akan ditambahkan ke tagihan proyek. Jangan khawatir, kami pandu dari A sampai Z!";
+            }
+            
+            // LOGIKA DEFAULT: Respons Cerdas saat Tidak Paham Penuh (ML/AI Fallback)
+            return "Mohon maaf, AI Assistant sedang memproses pertanyaan yang kompleks. Saat ini, saya hanya dapat memberikan informasi terkait **Harga**, **Layanan**, atau **Kontak Admin**. Untuk pertanyaan non-otomatis, silakan kirim detail proyek ke email kami: **yuanqingwen31@gmail.com**. Kami menjamin balasan yang jelas dan lengkap dari tim kami!";
+        }
+
+        // Event listener untuk tombol Enter di input chat
+        document.getElementById('chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+
+</body>
+</html>
